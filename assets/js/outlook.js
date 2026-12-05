@@ -164,25 +164,32 @@
     function setD(d) { allPaths.forEach((p) => p.setAttribute("d", d)); }
 
     // Reads the real waypoint positions and where each sits along the drawn path.
+    // The expensive part (walking the path to find each waypoint) only reruns when a waypoint
+    // actually moved; the per-frame layout check during a glide is then nearly free.
+    let lastKey = "";
     function measure() {
       const mr = inner.getBoundingClientRect();
       if (!mr.width) return;
-      pts = items.map((li) => {
+      const next = items.map((li) => {
         const r = li.querySelector(".lp-s__dot").getBoundingClientRect();
         return [r.left + r.width / 2 - mr.left, r.top + r.height / 2 - mr.top];
       });
+      const key = Math.round(mr.width) + "x" + Math.round(mr.height) + ":" + next.map((q) => Math.round(q[0] * 2) + "," + Math.round(q[1] * 2)).join(";");
+      if (key === lastKey) return;
+      lastKey = key;
+      pts = next;
       svg.setAttribute("viewBox", "0 0 " + mr.width + " " + mr.height);
       setD(curveD());
       const total = baseP.getTotalLength() || 1;
+      const dist2 = (l, i) => { const q = baseP.getPointAtLength(l); return (q.x - pts[i][0]) * (q.x - pts[i][0]) + (q.y - pts[i][1]) * (q.y - pts[i][1]); };
       fracs = [0];
       let from = 0;
       for (let i = 1; i < pts.length; i++) {
+        // coarse pass every 12px, then refine around the best hit
         let best = from, bd = Infinity;
-        for (let l = from; l <= total; l += 3) {
-          const q = baseP.getPointAtLength(l);
-          const dd = (q.x - pts[i][0]) * (q.x - pts[i][0]) + (q.y - pts[i][1]) * (q.y - pts[i][1]);
-          if (dd < bd) { bd = dd; best = l; }
-        }
+        for (let l = from; l <= total; l += 12) { const dd = dist2(l, i); if (dd < bd) { bd = dd; best = l; } }
+        const lo = Math.max(from, best - 12), hi = Math.min(total, best + 12);
+        for (let l = lo; l <= hi; l += 2) { const dd = dist2(l, i); if (dd < bd) { bd = dd; best = l; } }
         fracs.push(best / total);
         from = best;
       }
