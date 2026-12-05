@@ -22,8 +22,8 @@
   const actions = sec && sec.querySelector(".lp-actions");
   if (!sec || !actions) return;
   // Reduced motion, or a weak device (perf.js), gets the finished fan drawn once with no animation
-  let reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("perf-lite");
-  window.addEventListener("creo:lite", () => { reduce = true; clearTimeout(idleTimer); kick(); });
+  // Only the reduced-motion setting stills the fan; the device-level lite mode keeps its entrance.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const wrap = document.createElement("div");
   wrap.className = "lp-notes";
