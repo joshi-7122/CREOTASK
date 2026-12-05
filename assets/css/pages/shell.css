@@ -15,7 +15,7 @@
 
 /* Floating glass dock, matching the landing page. The glass sits on ::before so the menus
    that open from it can blur the page too. .is-scrolled (shell.js) strengthens it. */
-.sh-top { position: sticky; top: 0; z-index: 50; padding-top: 12px; }
+.sh-top { position: sticky; top: 0; z-index: 50; padding-top: max(12px, env(safe-area-inset-top)); }
 .sh-top__inner {
   position: relative; display: flex; align-items: center; gap: var(--s-6); min-height: 58px;
   padding: 6px 8px 6px 20px !important; border-radius: var(--r-pill);
@@ -95,7 +95,7 @@ a.sh-notif__item:hover { background: var(--surface-hover); color: var(--text); }
   /* Floating pill dock (from the Figma "NEXT UI" bottom dock) */
   .sh-tabbar {
     display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px;
-    position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    position: fixed; z-index: 50; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom));
     padding: 6px; border-radius: var(--r-pill);
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 60%), rgba(14, 14, 16, 0.72);
     -webkit-backdrop-filter: saturate(170%) blur(24px); backdrop-filter: saturate(170%) blur(24px);
@@ -274,3 +274,10 @@ a.sh-notif__item:hover { background: var(--surface-hover); color: var(--text); }
   .sh-main > *:nth-child(n+4) { animation-delay: 170ms; }
 }
 @keyframes sh-rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* Any device: comfortable touch targets and readable small text in the signed-in app */
+@media (pointer: coarse) {
+  .sh-role, .sh-account, .chip-btn, .sh-top .ui-btn { min-height: 44px; }
+  .sh-account { min-width: 44px; }
+}
+.ui-tier, .ui-avatar, .pill, .badge-status { font-size: max(0.75rem, 12px); }

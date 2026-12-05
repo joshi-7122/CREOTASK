@@ -527,3 +527,15 @@ button.ui-tier, a.ui-tier { cursor: pointer; font-family: inherit; }
   --radius-pill: var(--r-pill);
   --shadow: var(--shadow-2);
 }
+
+
+/* =========================================================
+   Any device: iOS/Android quirks, notches, and touch
+   ========================================================= */
+html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"], input, select, textarea { touch-action: manipulation; }  /* no tap delay or double-tap zoom on controls */
+@media (pointer: coarse) { input, select, textarea { font-size: max(1rem, 16px); } }  /* iOS zooms the page on focus when a field is under 16px */
+@media (pointer: coarse) {
+  .ui-btn, .ui-btn--sm, .ui-link-btn { min-height: 44px; }
+  .ui-btn--icon { min-width: 44px; }
+}

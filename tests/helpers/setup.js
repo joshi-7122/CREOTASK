@@ -11,6 +11,9 @@ const path = require("path");
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "creotask-test-"));
 process.env.NODE_ENV = "test";
 process.env.DB_PATH = path.join(dir, "test.db");
+// TEST_BACKEND=libsql runs the same suite against the libSQL backend (a local file here)
+if (process.env.TEST_BACKEND === "libsql") process.env.TURSO_DATABASE_URL = "file:" + process.env.DB_PATH;
+else delete process.env.TURSO_DATABASE_URL;
 process.env.JWT_SECRET = "test-secret-" + Math.random().toString(36).slice(2);
 process.env.PAYMENTS_MODE = process.env.PAYMENTS_MODE || "sandbox";
 require("dotenv").config({ override: false }); // keep the overrides above

@@ -17,7 +17,7 @@ html { scroll-padding-top: 100px; }
    (.is-docked) it tightens into a compact dock with stronger blur and shadow.
    The glass lives on ::before so the Explore panel nested inside can blur the page too. */
 
-.lp-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 14px var(--gutter) 0; pointer-events: none; }
+.lp-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: max(14px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); pointer-events: none; }
 
 .lp-dock {
   pointer-events: auto; position: relative;
@@ -1924,3 +1924,20 @@ main > .lp-section, main > .lp-light { padding-bottom: clamp(40px, 6vw, 84px); }
 .lp-j-hint span::after { top: 0; transform: translateY(-100%); animation-name: lp-hint-move; will-change: transform; }
 @keyframes lp-hint-move { to { transform: translateY(275%); } }
 .is-offscreen, .is-offscreen *, .is-offscreen ::before, .is-offscreen ::after { animation-play-state: paused !important; }
+
+/* =========================================================
+   Any device: comfortable touch targets, no sideways scroll on the smallest phones
+   ========================================================= */
+@media (pointer: coarse) {
+  .lp .ui-btn, .lp .ui-btn--sm { min-height: 44px; }
+  .lp .ui-brand { min-width: 44px; min-height: 44px; align-items: center; }
+  .lp .lp-drawer a, .lp .lp-drawer button:not(.ui-btn) { min-height: 44px; display: flex; align-items: center; }
+  .lp .lp-replay, .lp .lp-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .lp .ui-skip { min-height: 44px; }
+}
+.lp-tagline { font-size: max(0.75rem, 12px); }
+@media (max-width: 380px) {
+  .lp-path { padding: 20px 18px; min-width: 0; }
+  .lp-path > .ui-btn { white-space: normal; text-align: left; height: auto; min-height: 44px; max-width: 100%; }
+  .lp-band { padding: 12px; }
+}

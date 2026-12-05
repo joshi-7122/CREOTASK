@@ -31,6 +31,24 @@ the Render dashboard and are never committed.
 If Render gives the service a different address than `creotask-api.onrender.com`, change the
 destination in `vercel.json` to match and push.
 
+## 1b. Give the server a database that persists (Turso)
+
+The free Render plan wipes its own disk on every redeploy or restart, so the database lives in
+Turso (hosted SQLite, free tier) instead. The server picks it automatically when both values are set.
+
+1. Create a free account at turso.tech and a database (region closest to India, e.g. Mumbai or
+   Singapore), named `creotask`.
+2. Copy its **URL** (starts with `libsql://`) and create a **token** for it (database → *Create token*,
+   read and write).
+3. In Render, open `creotask-api` → **Environment** and set:
+   - `TURSO_DATABASE_URL` = the `libsql://...` URL
+   - `TURSO_AUTH_TOKEN` = the token
+   Save. Render restarts the server; it creates all tables in Turso on first start.
+4. Check it: sign up on the live site, then trigger a redeploy (Render → **Manual Deploy**). The account
+   should still be there afterwards.
+
+Keep the token private; never put it in the repository.
+
 ## 2. Register the live sign-in addresses
 
 Add these alongside the existing localhost ones:
@@ -51,12 +69,10 @@ After pushing, Vercel redeploys with the forwarding rules. Then:
 
 ## Notes
 
-- **Free plan limits:** there is no persistent disk, so the SQLite database starts empty after every
-  redeploy or restart (accounts created on the live site disappear), and the service sleeps after
-  about 15 minutes idle, so the next visit takes up to a minute. Good for a preview, not for real users.
-- **Moving to persistent data:** either a paid Render plan with a disk (set `plan: starter`, add a
-  `disk` mounted at `/var/data`, and point `DB_PATH` there), or a hosted database with a free tier
-  (Turso or Neon), which needs the server's storage code changed.
+- **Free plan limits:** the service sleeps after about 15 minutes idle, so the next visit takes up to a
+  minute. Its own disk is wiped on every redeploy, which is why data lives in Turso (section 1b). Without
+  the Turso values the server falls back to a local file and loses data on each restart.
+- **Backups:** Turso keeps point-in-time restore on its dashboard; also export before risky changes.
 - **Proxy:** `TRUST_PROXY=2` tells the server that requests pass through Vercel and Render, so rate
   limits see each visitor's own address.
 - **Payments** stay disabled (`PAYMENTS_MODE=disabled`) until a provider and legal review are approved.
