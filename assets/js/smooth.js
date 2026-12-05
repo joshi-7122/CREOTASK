@@ -12,6 +12,7 @@
 (function () {
   "use strict";
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (document.documentElement.classList.contains("perf-lite")) return;
   if (!window.matchMedia("(pointer: fine)").matches) return;
 
   const root = document.documentElement;

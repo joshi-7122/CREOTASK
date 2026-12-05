@@ -287,7 +287,7 @@ html { scroll-padding-top: 100px; }
 
 .lp-hero__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); margin-top: clamp(28px, 3.5vw, 40px); }
 
-.lp-btn-line { --btn-bg: transparent; --btn-bd: rgba(255, 255, 255, 0.22); backdrop-filter: none; }
+.lp-btn-line { --btn-bg: transparent; --btn-bd: rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 .lp-btn-line:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.4); }
 
@@ -658,7 +658,7 @@ html.intro-on body { overflow: hidden; }
   position: absolute; right: 24px; bottom: 24px; z-index: 3;
   padding: 8px 16px; border-radius: var(--r-pill); cursor: pointer;
   background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(241, 245, 244, 0.75);
-  font: 500 var(--fs-xs)/1 var(--font); backdrop-filter: blur(10px); opacity: 0; animation: lpi-fade-in 0.4s ease 0.3s forwards;
+  font: 500 var(--fs-xs)/1 var(--font); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; animation: lpi-fade-in 0.4s ease 0.3s forwards;
   transition: opacity 300ms ease;
 }
 

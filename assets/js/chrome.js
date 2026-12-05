@@ -22,6 +22,11 @@
   const fx = canvas.parentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Weak devices get the still silver bands instead of WebGL (see perf.js)
+  let lite = document.documentElement.classList.contains("perf-lite");
+  if (lite) { fx.classList.add("no-gl"); return; }
+  window.addEventListener("creo:lite", () => { lite = true; fx.classList.add("no-gl"); cancelAnimationFrame(raf); raf = 0; });
+
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
   if (!gl) { fx.classList.add("no-gl"); return; }
 
@@ -189,7 +194,7 @@ void main() {
   }
   // Nothing to animate under an open dialog: its backdrop already hides the hero.
   const modalOpen = () => !!document.querySelector("dialog[open]");
-  const running = () => !reduce && onScreen && !document.hidden && !modalOpen();
+  const running = () => !reduce && !lite && onScreen && !document.hidden && !modalOpen();
   function kick() {
     if (running() && !raf) { last = 0; raf = requestAnimationFrame(frame); }
   }

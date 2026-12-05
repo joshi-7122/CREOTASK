@@ -15,6 +15,9 @@
 
   const { gsap, ScrollTrigger } = window;
   gsap.registerPlugin(ScrollTrigger);
+  // Phones: the address bar growing and shrinking fires resize events that would re-measure the
+  // pinned stage mid-scroll and make it jump; ignore those.
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
   const stage = sec.querySelector(".lp-j-stage");
   const intro = sec.querySelector(".lp-hero__inner");
